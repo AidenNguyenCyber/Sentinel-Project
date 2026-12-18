@@ -8,9 +8,9 @@ Operation Sentinel is a PowerShell project I built to organize routine Windows a
 
 **Environment:** The project was developed in the Microsoft Software & Systems Academy (MSSA) Adatum lab using Windows Server 2019, Windows 10, and Active Directory.
 
-## Why I built it
+## Project background
 
-I wanted one place to review the domain inventory, server health, Windows events, and security settings from the Adatum lab. I split the work into seven scripts so I could run and troubleshoot each check separately.
+The Adatum lab required regular checks of domain inventory, server health, Windows events, and security settings. I organized those tasks into seven PowerShell scripts so each check could be run and troubleshot independently.
 
 The scripts save results for later review. For service recovery, I added an approval step before starting a stopped service.
 
