@@ -8,13 +8,11 @@ Operation Sentinel is a PowerShell project I built to organize routine Windows a
 
 **Environment:** The project was developed in the Microsoft Software & Systems Academy (MSSA) Adatum lab using Windows Server 2019, Windows 10, and Active Directory.
 
-## Scenario & Purpose
+## Why I built it
 
-An IT administrator responsible for several Windows computers needs reliable answers to a few important questions. Which computers are in the domain? Are the servers and essential services healthy? What Windows errors or warnings need attention? Do firewall and domain security settings meet the expected standards? If a service stops, can the issue be reviewed before taking action?
+I wanted one place to review the domain inventory, server health, Windows events, and security settings from the Adatum lab. I split the work into seven scripts so I could run and troubleshoot each check separately.
 
-Checking these areas manually on individual computers can be repetitive, and the findings may end up scattered across different consoles or files.
-
-Operation Sentinel addresses that problem by using PowerShell to collect information, check configurations, and record results for later review. Each script handles a specific task and runs independently. The reports provide a consistent record of what was checked, while the recovery script requires approval before starting a stopped service.
+The scripts save results for later review. For service recovery, I added an approval step before starting a stopped service.
 
 ## Workflow
 
@@ -55,7 +53,7 @@ $BackupHash = (Get-FileHash $Destination -Algorithm SHA256 -ErrorAction Stop).Ha
 $Status = if ($OriginalHash -eq $BackupHash) { "Verified" } else { "Mismatch" }
 ```
 
-## Results & Evidence
+## Lab results
 
 The repository includes the CSV files and HTML report generated in the Adatum lab.
 
@@ -71,13 +69,11 @@ The repository includes the CSV files and HTML report generated in the Adatum la
 
 The health check displays results in PowerShell rather than exporting a CSV. The backup audit is kept in `BackupAudit.csv` and is not included in the HTML report.
 
-### Operational Impact
+### Using the results
 
-In this scenario, the administrator can use the scripts to establish which systems are being managed, review their condition, and identify events or security settings that need investigation. This replaces several disconnected manual checks with a repeatable process and a record of the findings.
+The CSVs retain the details from each check, and the HTML report brings five of them into one view. I can use the failed password-policy checks and saved event records to decide what to investigate next.
 
-The CSV files preserve the details for troubleshooting, while the HTML report brings inventory, security, event, and recovery information into one view. The backup check verifies that copies of those reports match the originals, and the recovery approval step prevents a service start without an explicit decision.
-
-Together, these features support more consistent system reviews, clearer follow-up on problems, and better control over administrative actions.
+The recovery output also records a useful result: I declined the action, and the script skipped it. The backup audit showed that all five report copies matched their originals.
 
 ## Exploring the Scripts
 
