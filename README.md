@@ -71,13 +71,13 @@ The health check displays results in PowerShell rather than exporting a CSV. The
 
 ### Using the results
 
-The CSVs retain the details from each check, and the HTML report brings five of them into one view. I can use the failed password-policy checks and saved event records to decide what to investigate next.
+The HTML report brings five CSVs into one view, while the source files retain the individual records. Failed password-policy checks and saved event details identify areas for further investigation.
 
-The recovery output also records a useful result: I declined the action, and the script skipped it. The backup audit showed that all five report copies matched their originals.
+I declined the recovery action, and the script recorded it as Skipped. The backup audit confirmed that all five copies matched their originals.
 
-## Exploring the Scripts
+## Implementation details
 
-The [Sentinel folder](Sentinel/) contains the PowerShell source for each part of the workflow.
+The [Sentinel folder](Sentinel/) contains the source. Its main PowerShell patterns are:
 
 - **Inventory:** [Inventory.ps1](Sentinel/Inventory.ps1) uses Active Directory discovery, CIM, and custom PowerShell objects.
 - **Server health:** [Health Check.ps1](Sentinel/Health%20Check.ps1) reviews CPU, disk space, and key service status.
